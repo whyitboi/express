@@ -17,11 +17,11 @@ app.listen(port, (error) => {
   console.log(`Server has started at ${hostName}:${port}`);
 });
 
+app.use((req, res) => {
+  throw new CustomNotFoundError("Page not found");
+});
+
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(err.statusCode || 500).send(err.message);
-});
-app.use((req, res) => {
-  res.status(404);
-  throw new CustomNotFoundError("Page not found");
 });

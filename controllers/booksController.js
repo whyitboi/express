@@ -15,7 +15,7 @@ export async function getBooksById(req, res) {
 export async function getBooksAll(req, res) {
   const books = await getAllBooks();
   const authors = await getAllAuthors();
-  if (!books) throw new CustomNotFoundError("No books found");
+  if (books.length === 0) throw new CustomNotFoundError("No books found");
 
   const bookLine = books.map((book) => {
     const author = authors.find((a) => a.id === book.authorid);
