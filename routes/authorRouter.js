@@ -5,6 +5,7 @@ import { getAuthorsById } from "../controllers/authorController.js";
 export const authorRouter = Router();
 
 authorRouter.get("/author", (req, res) => {
+  console.log(res.statusCode);
   res.send("All authors");
 });
 authorRouter.get("/author/:authorId", (req, res) => {
