@@ -1,13 +1,15 @@
 import express from "express";
 import { authorRouter } from "./routes/authorRouter.js";
 import { expressRouter } from "./routes/expressRouter.js";
+import { bookRouter } from "./routes/bookRouter.js";
 
 const port = process.env.PORT_ENV ?? 8080;
 const hostName = "localhost";
 const app = express();
 
-app.use("/", expressRouter);
 app.use("/author", authorRouter);
+app.use("/book", bookRouter);
+app.use("/", expressRouter);
 
 app.listen(port, (error) => {
   if (error) throw new Error(error.message);

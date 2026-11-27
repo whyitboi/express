@@ -17,7 +17,9 @@ export async function getAuthorById(authorId) {
 }
 
 export async function getBookByBookId(bookId) {
-  return books.find((book) => book.id === bookId);
+  return books.find((book) => {
+    return book.id === bookId;
+  });
 }
 export async function getBookByAuthor(authorId) {
   return books.find((book) => book.authorid == authorId);

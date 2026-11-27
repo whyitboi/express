@@ -1,17 +1,15 @@
-import { getAllBooks, getBookByBookId, getBookByAuthor } from "../db";
-
+import { getAllBooks, getBookByBookId, getBookByAuthor } from "../db.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundErrors.js";
 //import path from "node:path";
 
 export async function getBooksById(req, res) {
   const { bookId } = req.params;
+  console.log(bookId);
 
   const book = await getBookByBookId(Number(bookId));
 
   if (!book) {
     throw new CustomNotFoundError("Book not found");
-    //res.status(404).sendFile(path.join(import.meta.dirname, "../404.html"));
-    // return;
   }
 
   res.send(`Book Name: ${book.name}`);
