@@ -18,5 +18,5 @@ export async function getAuthorsById(req, res) {
 
 export async function getAuthorsAll(req, res) {
   const authors = await getAllAuthors();
-  res.json(`${authors.map((author) => author.name)}`);
+  res.send(`${authors.map((author) => author.name).join(", ")}`);
 }

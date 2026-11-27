@@ -15,9 +15,11 @@ export async function getBooksById(req, res) {
 export async function getBooksAll(req, res) {
   const books = await getAllBooks();
   const authors = await getAllAuthors();
-
   if (!books) throw new CustomNotFoundError("No books found");
-  res.json(
-    `${books.map((book) => `${book.name} by ${authors.find((author) => {})}`)}`,
-  );
+
+  const bookLine = books.map((book) => {
+    const author = authors.find((a) => a.id === book.authorid);
+    return `${book.name} written by ${author ? author.name : "unkown author"}`;
+  });
+  res.send(bookLine.join(", "));
 }
