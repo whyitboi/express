@@ -1,7 +1,7 @@
 <html>
   <head>
     <link rel="stylesheet" href="/styles.css" />
-    <title>Homepage</title>
+    <title><%=title%> Page</title>
   </head>
   <body>
     <%- include('navbar', {links: links})%>
@@ -12,4 +12,7 @@
       <%})%>
     </ul>
   </body>
+  <footer>
+    <%- include('components/footer', {links: links})%>
+  </footer>
 </html>
