@@ -23,12 +23,12 @@ app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
 
 app.get("/", (req, res) => {
-  const pages = links.find((link) => link.text === "Home");
-  res.render("index", { links: links, users: users, title: pages.text });
+  const page = links.find((link) => link.text === "Home");
+  res.render("index", { links: links, users: users, title: page.text });
 });
 app.get("/about", (req, res) => {
-  const pages = links.find((link) => link.text === "About");
-  res.render("about", { links: links, title: pages.text });
+  const page = links.find((link) => link.text === "About");
+  res.render("about", { links: links, title: page.text });
 });
 app.use(express.static(assetPath));
 

@@ -1,3 +1,10 @@
 body {
   color: orangered;
 }
+a {
+  text-decoration: none;
+  list-style: none;
+}
+ul {
+  list-style: none;
+}

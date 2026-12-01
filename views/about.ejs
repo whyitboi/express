@@ -3,7 +3,13 @@
     <title><%= title%> Page</title>
   </head>
   <body>
+    <header>
+      <%- include('components/navbar', {links: links})%>
+    </header>
     <h1><%= title%></h1>
-    <%- include('navbar', {links: links})%>
+
+    <footer>
+      <%- include('components/footer', {links: links})%>
+    </footer>
   </body>
 </html>

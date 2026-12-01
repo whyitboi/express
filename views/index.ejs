@@ -4,15 +4,17 @@
     <title><%=title%> Page</title>
   </head>
   <body>
-    <%- include('navbar', {links: links})%>
+    <header>
+      <%- include('components/navbar', {links: links})%>
+    </header>
 
     <ul>
       <%users.forEach((user) => {%>
       <%- include('users/user', {user:user})%>
       <%})%>
     </ul>
+    <footer>
+      <%- include('components/footer', {links: links})%>
+    </footer>
   </body>
-  <footer>
-    <%- include('components/footer', {links: links})%>
-  </footer>
 </html>
