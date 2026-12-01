@@ -3,11 +3,34 @@ import { authorRouter } from "./routes/authorRouter.js";
 import { expressRouter } from "./routes/expressRouter.js";
 import { bookRouter } from "./routes/bookRouter.js";
 import { CustomNotFoundError } from "./errors/CustomNotFoundErrors.js";
+import path from "node:path";
 
 const port = process.env.PORT_ENV ?? 8080;
 const hostName = "localhost";
 const app = express();
 
+const links = [
+  { href: "/", text: "Home" },
+  { href: "/about", text: "About" },
+];
+
+const users = ["Rose", "Cake", "Beef"];
+
+const assetPath = path.join(import.meta.dirname, "public");
+
+//Views
+app.set("views", path.join(import.meta.dirname, "views"));
+app.set("view engine", "ejs");
+
+app.get("/", (req, res) => {
+  res.render("index", { links: links, users: users });
+});
+app.get("/about", (req, res) => {
+  res.render("about", { links: links });
+});
+app.use(express.static(assetPath));
+
+//Routers
 app.use("/author", authorRouter);
 app.use("/book", bookRouter);
 app.use("/", expressRouter);
